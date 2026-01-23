@@ -281,7 +281,7 @@ const VaultPage: React.FC = () => {
   };
 
   return (
-    <div className="flex h-screen flex-col">
+    <div className="min-h-screen animate-fade-in">
       <AppHeader title="Data Vault" />
 
       <div className="flex flex-1 overflow-hidden relative" {...getRootProps()}>
@@ -291,7 +291,11 @@ const VaultPage: React.FC = () => {
         <DropZoneOverlay isActive={isDragActive} />
 
         {/* Folder Tree */}
-        <div className="w-64 flex-shrink-0">
+        <div className="w-64 flex-shrink-0 border-r"
+          style={{
+            borderColor: 'rgba(255, 255, 255, 0.1)',
+          }}
+        >
           <FolderTree
             folders={apiFolderTree}
             currentPath={vaultState.currentPath}
@@ -345,7 +349,11 @@ const VaultPage: React.FC = () => {
         </div>
 
         {/* Canvas Editor Panel */}
-        <div className="w-80 flex-shrink-0 border-l bg-muted/30 p-4">
+        <div className="w-80 flex-shrink-0 border-l p-4"
+          style={{
+            borderColor: 'rgba(255, 255, 255, 0.1)',
+          }}
+        >
           <CanvasEditor canvasPayload={canvasPayload} />
         </div>
       </div>
@@ -362,7 +370,7 @@ const VaultPage: React.FC = () => {
       <Dialog open={createFolderOpen} onOpenChange={setCreateFolderOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Create New Folder</DialogTitle>
+            <DialogTitle className="font-heading font-medium">Create New Folder</DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
             <div>
@@ -396,7 +404,7 @@ const VaultPage: React.FC = () => {
       <Dialog open={reportModalOpen} onOpenChange={setReportModalOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Generate Report</DialogTitle>
+            <DialogTitle className="font-heading font-medium">Generate Report</DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
             <p className="text-sm text-muted-foreground">

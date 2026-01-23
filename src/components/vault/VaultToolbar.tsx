@@ -81,17 +81,39 @@ export const VaultToolbar: React.FC<VaultToolbarProps> = ({
     <div
       {...getRootProps()}
       className={cn(
-        'border-b bg-background p-3 transition-colors',
-        isDragActive && 'bg-primary/5 ring-2 ring-primary ring-inset'
+        'border-b p-3 transition-colors',
+        isDragActive && 'ring-2 ring-primary ring-inset'
       )}
+      style={{
+        background: isDragActive 
+          ? 'rgba(255, 255, 255, 0.1)' 
+          : 'rgba(255, 255, 255, 0.05)',
+        borderColor: 'rgba(255, 255, 255, 0.1)',
+        backdropFilter: 'blur(10px)',
+      }}
     >
       <input {...getInputProps()} />
 
       {isDragActive && (
-        <div className="absolute inset-0 z-10 flex items-center justify-center bg-primary/10 backdrop-blur-sm">
-          <div className="rounded-lg bg-background p-6 shadow-lg">
-            <Upload className="mx-auto mb-2 h-8 w-8 text-primary" />
-            <p className="font-medium">Drop files to upload</p>
+        <div 
+          className="absolute inset-0 z-10 flex items-center justify-center backdrop-blur-sm"
+          style={{
+            background: 'rgba(255, 255, 255, 0.1)',
+          }}
+        >
+          <div 
+            className="rounded-lg p-6 shadow-lg"
+            style={{
+              background: 'rgba(255, 255, 255, 0.1)',
+              border: '1px solid rgba(255, 255, 255, 0.2)',
+              backdropFilter: 'blur(10px)',
+            }}
+          >
+            <Upload 
+              className="mx-auto mb-2 h-8 w-8" 
+              style={{ stroke: 'rgba(255, 255, 255, 0.9)' }}
+            />
+            <p className="font-medium" style={{ color: 'rgba(255, 255, 255, 0.9)' }}>Drop files to upload</p>
           </div>
         </div>
       )}

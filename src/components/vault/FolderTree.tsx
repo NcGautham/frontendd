@@ -27,15 +27,31 @@ export const FolderTree: React.FC<FolderTreeProps> = ({
   }, [onDropFile]);
 
   return (
-    <div className="flex h-full flex-col border-r bg-muted/30">
-      <div className="flex items-center justify-between border-b p-3">
-        <h3 className="font-semibold">Folders</h3>
+    <div className="flex h-full flex-col border-r"
+      style={{
+        borderColor: 'rgba(255, 255, 255, 0.1)',
+      }}
+    >
+      <div 
+        className="flex items-center justify-between border-b p-3"
+        style={{
+          background: 'rgba(255, 255, 255, 0.05)',
+          borderColor: 'rgba(255, 255, 255, 0.1)',
+          backdropFilter: 'blur(10px)',
+        }}
+      >
+        <h3 className="font-semibold" style={{ color: 'rgba(255, 255, 255, 0.9)' }}>Folders</h3>
         <Button
           variant="ghost"
           size="icon"
-          className="h-8 w-8"
+          className="h-8 w-8 transition-all hover:scale-110"
           onClick={() => onCreateFolder('/')}
           title="Create folder at root"
+          style={{
+            background: 'rgba(255, 255, 255, 0.05)',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
+            color: 'rgba(255, 255, 255, 0.9)',
+          }}
         >
           <Plus className="h-4 w-4" />
         </Button>

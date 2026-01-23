@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { FileImage, Eye, Folder, GripVertical } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { getCurrentApiUrl } from '@/lib/api';
+import { supabase } from '@/integrations/supabase/client';
 import type { FileItem } from '@/lib/types';
 
 interface DraggableFileCardProps {
@@ -96,11 +97,73 @@ export const DraggableFileCard: React.FC<DraggableFileCardProps> = ({
     );
   }
 
-  const thumbnailSrc = file.thumbnail_url
-    ? file.thumbnail_url.startsWith('http')
-      ? file.thumbnail_url
-      : `${getCurrentApiUrl()}${file.thumbnail_url}`
-    : null;
+  const [thumbnailSrc, setThumbnailSrc] = useState<string | null>(null);
+  const [thumbnailError, setThumbnailError] = useState(false);
+
+  useEffect(() => {
+    let isActive = true;
+    const loadThumbnail = async () => {
+      // Check if file is an image or video
+      const isImage = file.filename.match(/\.(jpg|jpeg|png|gif|webp|svg|bmp|tiff|tif|ico|heic|heif)$/i);
+      const isVideo = file.filename.match(/\.(mp4|mov|webm|ogg|m4v|avi|mkv|flv|wmv|3gp|mpg|mpeg)$/i);
+      
+      // If no thumbnail_url but file is image/video, try to use thumbnail endpoint
+      const thumbnailUrl = file.thumbnail_url 
+        ? (file.thumbnail_url.startsWith('http') 
+            ? file.thumbnail_url 
+            : `${getCurrentApiUrl()}${file.thumbnail_url.startsWith('/') ? '' : '/'}${file.thumbnail_url}`)
+        : (isImage || isVideo) 
+          ? `${getCurrentApiUrl()}/api/file/${file.id}/thumbnail`
+          : null;
+      
+      if (!thumbnailUrl) {
+        setThumbnailSrc(null);
+        return;
+      }
+
+      // Load thumbnail with authentication
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        const token = session?.access_token;
+        const headers: HeadersInit = {};
+        if (token) {
+          headers['Authorization'] = `Bearer ${token}`;
+        }
+        
+        const response = await fetch(thumbnailUrl, { headers });
+        if (response.ok) {
+          const blob = await response.blob();
+          const objectUrl = URL.createObjectURL(blob);
+          if (isActive) {
+            setThumbnailSrc(objectUrl);
+            setThumbnailError(false);
+          } else {
+            URL.revokeObjectURL(objectUrl);
+          }
+        } else {
+          if (isActive) {
+            setThumbnailError(true);
+            setThumbnailSrc(null);
+          }
+        }
+      } catch (error) {
+        console.error('Thumbnail load error:', error);
+        if (isActive) {
+          setThumbnailError(true);
+          setThumbnailSrc(null);
+        }
+      }
+    };
+
+    loadThumbnail();
+
+    return () => {
+      isActive = false;
+      if (thumbnailSrc && thumbnailSrc.startsWith('blob:')) {
+        URL.revokeObjectURL(thumbnailSrc);
+      }
+    };
+  }, [file.thumbnail_url, file.id, file.filename]);
 
   return (
     <Card
@@ -141,12 +204,19 @@ export const DraggableFileCard: React.FC<DraggableFileCardProps> = ({
         <div className="mb-2 flex aspect-square items-center justify-center rounded bg-muted">
           {file.type === 'folder' ? (
             <Folder className="h-12 w-12 text-primary" />
-          ) : thumbnailSrc ? (
+          ) : thumbnailSrc && !thumbnailError ? (
             <img
               src={thumbnailSrc}
               alt={file.filename}
               className="h-full w-full object-cover rounded"
               loading="lazy"
+              onError={() => {
+                setThumbnailError(true);
+                if (thumbnailSrc && thumbnailSrc.startsWith('blob:')) {
+                  URL.revokeObjectURL(thumbnailSrc);
+                }
+                setThumbnailSrc(null);
+              }}
             />
           ) : (
             <FileImage className="h-12 w-12 text-muted-foreground" />

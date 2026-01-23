@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -21,6 +21,7 @@ import {
   Folder
 } from 'lucide-react';
 import { downloadFile, getCurrentApiUrl } from '@/lib/api';
+import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
 import { saveAs } from 'file-saver';
 import type { FileItem } from '@/lib/types';
@@ -43,8 +44,80 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
   onSaveToDocuments,
 }) => {
   const [isDownloading, setIsDownloading] = useState(false);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [previewError, setPreviewError] = useState(false);
+
+  useEffect(() => {
+    if (!file) {
+      setPreviewUrl(null);
+      setPreviewError(false);
+      return;
+    }
+
+    // Check file type inside useEffect to avoid stale closures
+    const isImage = file.filename.match(/\.(jpg|jpeg|png|gif|webp|svg|bmp|tiff|tif|ico|heic|heif)$/i);
+    const isVideo = file.filename.match(/\.(mp4|mov|webm|ogg|m4v|avi|mkv|flv|wmv|3gp|mpg|mpeg)$/i);
+
+    let isActive = true;
+    const loadPreview = async () => {
+      if (!isImage && !isVideo) {
+        setPreviewUrl(null);
+        return;
+      }
+
+      setPreviewError(false);
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        const token = session?.access_token;
+        
+        // Use thumbnail endpoint for images, preview for videos
+        const endpoint = isImage 
+          ? `${getCurrentApiUrl()}/api/file/${file.id}/thumbnail`
+          : `${getCurrentApiUrl()}/api/file/${file.id}/preview`;
+        
+        const headers: HeadersInit = {};
+        if (token) {
+          headers['Authorization'] = `Bearer ${token}`;
+        }
+        
+        const response = await fetch(endpoint, { headers });
+        
+        if (!response.ok) {
+          throw new Error(`Preview failed: ${response.status}`);
+        }
+        
+        const blob = await response.blob();
+        const objectUrl = URL.createObjectURL(blob);
+        
+        if (isActive) {
+          setPreviewUrl(objectUrl);
+        } else {
+          URL.revokeObjectURL(objectUrl);
+        }
+      } catch (error) {
+        console.error('Preview load error:', error);
+        if (isActive) {
+          setPreviewUrl(null);
+          setPreviewError(true);
+        }
+      }
+    };
+
+    loadPreview();
+
+    return () => {
+      isActive = false;
+      if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+      }
+    };
+  }, [file?.id, file?.filename]);
 
   if (!file) return null;
+
+  // Compute file type for render
+  const isImage = file.filename.match(/\.(jpg|jpeg|png|gif|webp|svg|bmp|tiff|tif|ico|heic|heif)$/i);
+  const isVideo = file.filename.match(/\.(mp4|mov|webm|ogg|m4v|avi|mkv|flv|wmv|3gp|mpg|mpeg)$/i);
 
   const formatFileSize = (bytes: number) => {
     if (bytes < 1024) return `${bytes} B`;
@@ -62,9 +135,8 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
     });
   };
 
-  const isImage = file.filename.match(/\.(jpg|jpeg|png|gif|webp|svg)$/i);
-
   const handleDownload = async () => {
+    if (!file) return;
     setIsDownloading(true);
     try {
       const blob = await downloadFile(file.id);
@@ -76,8 +148,6 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
       setIsDownloading(false);
     }
   };
-
-  const previewUrl = `${getCurrentApiUrl()}/api/file/${file.id}/preview`;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -93,20 +163,35 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
           {/* Preview */}
           <div className="md:col-span-2">
             <div className="flex aspect-video items-center justify-center rounded-lg border bg-muted">
-              {isImage ? (
+              {isImage && previewUrl ? (
                 <img
                   src={previewUrl}
                   alt={file.filename}
                   className="h-full w-full rounded-lg object-contain"
                   onError={(e) => {
-                    e.currentTarget.style.display = 'none';
-                    e.currentTarget.nextElementSibling?.classList.remove('hidden');
+                    console.error('Image load error:', e);
+                    setPreviewError(true);
+                    setPreviewUrl(null);
                   }}
                 />
               ) : null}
-              <div className={`text-center ${isImage ? 'hidden' : ''}`}>
+              {isVideo && previewUrl ? (
+                <video
+                  src={previewUrl}
+                  controls
+                  className="h-full w-full rounded-lg object-contain"
+                  onError={(e) => {
+                    console.error('Video load error:', e);
+                    setPreviewError(true);
+                    setPreviewUrl(null);
+                  }}
+                />
+              ) : null}
+              <div className={`text-center ${isImage || isVideo ? (previewUrl ? 'hidden' : '') : ''}`}>
                 <FileImage className="mx-auto h-16 w-16 text-muted-foreground" />
-                <p className="mt-2 text-sm text-muted-foreground">Preview not available</p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {previewError ? 'Preview failed to load' : 'Preview not available'}
+                </p>
               </div>
             </div>
           </div>

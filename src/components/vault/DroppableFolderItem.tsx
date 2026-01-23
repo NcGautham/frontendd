@@ -81,12 +81,23 @@ export const DroppableFolderItem: React.FC<DroppableFolderItemProps> = ({
           onDrop={handleDrop}
           onClick={handleSelect}
           className={cn(
-            'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm transition-colors hover:bg-accent',
-            isSelected && 'bg-accent font-medium',
-            isDragOver && 'bg-primary/20 ring-2 ring-primary'
+            'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm transition-colors',
+            isDragOver && 'ring-2 ring-primary'
           )}
+          style={{
+            background: isSelected 
+              ? 'rgba(255, 255, 255, 0.1)' 
+              : 'rgba(255, 255, 255, 0.05)',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
+            backdropFilter: 'blur(10px)',
+            color: 'rgba(255, 255, 255, 0.9)',
+            fontWeight: isSelected ? 500 : 400,
+          }}
         >
-          <FolderOpen className="h-4 w-4 text-primary" />
+          <FolderOpen 
+            className="h-4 w-4" 
+            style={{ stroke: 'rgba(255, 255, 255, 0.8)' }}
+          />
           <span>All Files</span>
         </button>
         {node.children.map((child) => (
@@ -113,20 +124,31 @@ export const DroppableFolderItem: React.FC<DroppableFolderItemProps> = ({
           onDrop={handleDrop}
           className={cn(
             'group flex items-center gap-1 rounded-md transition-all',
-            (isSelected || isActive) && 'bg-accent/50',
-            isDragOver && 'bg-primary/20 ring-2 ring-primary'
+            isDragOver && 'ring-2 ring-primary'
           )}
+          style={{
+            background: (isSelected || isActive)
+              ? 'rgba(255, 255, 255, 0.1)'
+              : 'rgba(255, 255, 255, 0.05)',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
+            backdropFilter: 'blur(10px)',
+          }}
         >
           <CollapsibleTrigger asChild>
             <button
               className={cn(
-                'flex h-7 w-7 items-center justify-center rounded transition-colors hover:bg-accent',
+                'flex h-7 w-7 items-center justify-center rounded transition-colors',
                 !hasChildren && 'invisible'
               )}
               onClick={(e) => e.stopPropagation()}
+              style={{
+                background: 'rgba(255, 255, 255, 0.05)',
+                color: 'rgba(255, 255, 255, 0.9)',
+              }}
             >
               <ChevronRight
                 className={cn('h-4 w-4 transition-transform', isOpen && 'rotate-90')}
+                style={{ stroke: 'rgba(255, 255, 255, 0.8)' }}
               />
             </button>
           </CollapsibleTrigger>
@@ -134,14 +156,23 @@ export const DroppableFolderItem: React.FC<DroppableFolderItemProps> = ({
           <button
             onClick={handleSelect}
             className={cn(
-              'flex flex-1 items-center gap-2 py-1.5 pr-2 text-left text-sm',
-              isSelected && 'font-medium'
+              'flex flex-1 items-center gap-2 py-1.5 pr-2 text-left text-sm'
             )}
+            style={{
+              color: 'rgba(255, 255, 255, 0.9)',
+              fontWeight: isSelected ? 500 : 400,
+            }}
           >
             {isOpen || isDragOver ? (
-              <FolderOpen className={cn("h-4 w-4", isDragOver ? "text-primary" : "text-primary")} />
+              <FolderOpen 
+                className="h-4 w-4" 
+                style={{ stroke: 'rgba(255, 255, 255, 0.8)' }}
+              />
             ) : (
-              <Folder className="h-4 w-4 text-muted-foreground" />
+              <Folder 
+                className="h-4 w-4" 
+                style={{ stroke: 'rgba(255, 255, 255, 0.6)' }}
+              />
             )}
             <span className="truncate">{node.name}</span>
           </button>
