@@ -18,11 +18,11 @@ interface ShinyTextProps {
 const ShinyText: React.FC<ShinyTextProps> = ({
   text,
   disabled = false,
-  speed = 2,
+  speed = 1.9,
   className = '',
   color = '#b5b5b5',
   shineColor = '#ffffff',
-  spread = 120,
+  spread = 80,
   yoyo = false,
   pauseOnHover = false,
   direction = 'left',

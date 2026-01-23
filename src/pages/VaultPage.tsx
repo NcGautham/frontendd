@@ -281,17 +281,17 @@ const VaultPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen animate-fade-in">
+    <div className="flex flex-col h-screen animate-fade-in overflow-hidden">
       <AppHeader title="Data Vault" />
 
-      <div className="flex flex-1 overflow-hidden relative" {...getRootProps()}>
+      <div className="flex flex-1 overflow-hidden relative min-h-0" {...getRootProps()}>
         <input {...getInputProps()} />
         
         {/* Drop zone overlay */}
         <DropZoneOverlay isActive={isDragActive} />
 
         {/* Folder Tree */}
-        <div className="w-64 flex-shrink-0 border-r"
+        <div className="w-64 flex-shrink-0 border-r h-full flex flex-col overflow-hidden"
           style={{
             borderColor: 'rgba(255, 255, 255, 0.1)',
           }}
@@ -306,7 +306,7 @@ const VaultPage: React.FC = () => {
         </div>
 
         {/* Main Content */}
-        <div className="flex flex-1 flex-col overflow-hidden">
+        <div className="flex flex-1 flex-col overflow-hidden min-w-0">
           <VaultToolbar
             onUpload={handleUpload}
             onCreateFolder={() => openCreateFolderModal(vaultState.currentPath)}
@@ -349,12 +349,14 @@ const VaultPage: React.FC = () => {
         </div>
 
         {/* Canvas Editor Panel */}
-        <div className="w-80 flex-shrink-0 border-l p-4"
+        <div className="w-80 flex-shrink-0 border-l h-full flex flex-col overflow-hidden"
           style={{
             borderColor: 'rgba(255, 255, 255, 0.1)',
           }}
         >
-          <CanvasEditor canvasPayload={canvasPayload} />
+          <div className="p-4 h-full overflow-auto">
+            <CanvasEditor canvasPayload={canvasPayload} />
+          </div>
         </div>
       </div>
 

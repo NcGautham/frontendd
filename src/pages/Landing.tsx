@@ -27,9 +27,13 @@ const Landing: React.FC = () => {
   return (
     <div className="min-h-screen animate-fade-in">
       {/* Hero Section */}
-      <header className="border-b border-border/50 sticky top-0 z-50 transition-all">
+      <header className="sticky top-0 z-50 transition-all"
+        style={{
+          background: 'transparent',
+        }}
+      >
         <div className="container mx-auto flex h-16 items-center justify-between px-4">
-          <div className="flex items-center gap-2 animate-slide-down">
+          <div className="flex items-center gap-2">
             <Database 
               className="h-6 w-6 transition-transform hover:scale-110"
               style={{
@@ -41,11 +45,11 @@ const Landing: React.FC = () => {
             />
             <ShinyText
               text="Campus Media Vault"
-              speed={3}
+              speed={1.9}
               delay={0}
               color="rgba(255, 255, 255, 0.9)"
               shineColor="#ffffff"
-              spread={120}
+              spread={80}
               direction="left"
               yoyo={false}
               pauseOnHover={false}

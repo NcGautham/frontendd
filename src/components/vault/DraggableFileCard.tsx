@@ -110,11 +110,11 @@ export const DraggableFileCard: React.FC<DraggableFileCardProps> = ({
       // If no thumbnail_url but file is image/video, try to use thumbnail endpoint
       const thumbnailUrl = file.thumbnail_url 
         ? (file.thumbnail_url.startsWith('http') 
-            ? file.thumbnail_url 
+      ? file.thumbnail_url
             : `${getCurrentApiUrl()}${file.thumbnail_url.startsWith('/') ? '' : '/'}${file.thumbnail_url}`)
         : (isImage || isVideo) 
           ? `${getCurrentApiUrl()}/api/file/${file.id}/thumbnail`
-          : null;
+    : null;
       
       if (!thumbnailUrl) {
         setThumbnailSrc(null);

@@ -59,46 +59,34 @@ const SettingsPage: React.FC = () => {
     <div className="min-h-screen animate-fade-in">
       {/* Header */}
       <header className="sticky top-0 z-50 transition-all">
-        <div className="container mx-auto px-6 py-4">
-          <div className="flex items-center justify-between rounded-2xl backdrop-blur-md px-6 py-3 animate-slide-down"
-            style={{
-              background: 'rgba(0, 0, 0, 0.1)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-            }}
+        <div className="container mx-auto px-6 py-3">
+          <div className="flex items-center justify-between"
           >
             <div className="flex items-center gap-4">
               <Button 
                 variant="ghost" 
                 size="sm" 
                 onClick={() => navigate('/dashboard')}
-                className="font-heading font-medium transition-all hover:scale-105 rounded-lg"
+                className="font-heading font-medium transition-all hover:scale-105"
               >
                 <ArrowLeft className="mr-2 h-4 w-4" />
                 Back to Dashboard
               </Button>
             </div>
             <div className="flex items-center gap-3">
-              <div 
-                className="flex items-center justify-center w-10 h-10 rounded-xl"
+              <Database 
+                className="h-5 w-5 transition-transform hover:scale-110"
                 style={{
-                  background: 'rgba(255, 255, 255, 0.05)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  stroke: 'rgba(255, 255, 255, 0.8)',
                 }}
-              >
-                <Database 
-                  className="h-5 w-5 transition-transform hover:scale-110"
-                  style={{
-                    stroke: 'rgba(255, 255, 255, 0.8)',
-                  }}
-                />
-              </div>
+              />
               <ShinyText
                 text="Settings"
-                speed={3}
+                speed={1.9}
                 delay={0}
                 color="rgba(255, 255, 255, 0.9)"
                 shineColor="#ffffff"
-                spread={120}
+                spread={80}
                 direction="left"
                 yoyo={false}
                 pauseOnHover={false}

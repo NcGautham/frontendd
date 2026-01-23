@@ -27,13 +27,9 @@ export const FolderTree: React.FC<FolderTreeProps> = ({
   }, [onDropFile]);
 
   return (
-    <div className="flex h-full flex-col border-r"
-      style={{
-        borderColor: 'rgba(255, 255, 255, 0.1)',
-      }}
-    >
+    <div className="flex h-full flex-col">
       <div 
-        className="flex items-center justify-between border-b p-3"
+        className="flex items-center justify-between border-b p-3 flex-shrink-0"
         style={{
           background: 'rgba(255, 255, 255, 0.05)',
           borderColor: 'rgba(255, 255, 255, 0.1)',

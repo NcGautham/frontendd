@@ -35,35 +35,22 @@ const Dashboard: React.FC = () => {
     <div className="min-h-screen animate-fade-in">
       {/* Header */}
       <header className="sticky top-0 z-50 transition-all">
-        <div className="container mx-auto px-6 py-4">
-          <div className="flex items-center justify-between rounded-2xl backdrop-blur-md px-6 py-3 animate-slide-down"
-            style={{
-              background: 'rgba(0, 0, 0, 0.1)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-            }}
-          >
+        <div className="container mx-auto px-6 py-3">
+          <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div 
-                className="flex items-center justify-center w-10 h-10 rounded-xl"
+              <Database 
+                className="h-5 w-5 transition-transform hover:scale-110"
                 style={{
-                  background: 'rgba(255, 255, 255, 0.05)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  stroke: 'rgba(255, 255, 255, 0.8)',
                 }}
-              >
-                <Database 
-                  className="h-5 w-5 transition-transform hover:scale-110"
-                  style={{
-                    stroke: 'rgba(255, 255, 255, 0.8)',
-                  }}
-                />
-              </div>
+              />
               <ShinyText
                 text="Campus Media Vault"
-                speed={3}
+                speed={1.9}
                 delay={0}
                 color="rgba(255, 255, 255, 0.9)"
                 shineColor="#ffffff"
-                spread={120}
+                spread={80}
                 direction="left"
                 yoyo={false}
                 pauseOnHover={false}
@@ -76,7 +63,7 @@ const Dashboard: React.FC = () => {
                 variant="ghost" 
                 size="sm" 
                 onClick={() => navigate('/settings')}
-                className="font-heading font-medium transition-all hover:scale-105 rounded-lg"
+                className="font-heading font-medium transition-all hover:scale-105"
               >
                 <Settings className="mr-2 h-4 w-4" />
                 Settings
@@ -129,11 +116,11 @@ const Dashboard: React.FC = () => {
             <h1 className="text-4xl md:text-5xl font-heading font-medium mb-3 inline-flex items-baseline flex-wrap justify-center gap-2">
               <ShinyText
                 text="Welcome back,"
-                speed={3}
+                speed={1.9}
                 delay={0}
                 color="rgba(255, 255, 255, 0.9)"
                 shineColor="#ffffff"
-                spread={120}
+                spread={80}
                 direction="left"
                 yoyo={false}
                 pauseOnHover={false}
@@ -141,11 +128,11 @@ const Dashboard: React.FC = () => {
               />
               <ShinyText
                 text={user?.user_metadata?.full_name?.split(' ')[0] || 'User'}
-                speed={3}
+                speed={1.9}
                 delay={0}
                 color="rgba(255, 255, 255, 0.9)"
                 shineColor="#ffffff"
-                spread={120}
+                spread={80}
                 direction="left"
                 yoyo={false}
                 pauseOnHover={false}
@@ -153,11 +140,11 @@ const Dashboard: React.FC = () => {
               />
               <ShinyText
                 text="!"
-                speed={3}
+                speed={1.9}
                 delay={0}
                 color="rgba(255, 255, 255, 0.9)"
                 shineColor="#ffffff"
-                spread={120}
+                spread={80}
                 direction="left"
                 yoyo={false}
                 pauseOnHover={false}
@@ -193,11 +180,11 @@ const Dashboard: React.FC = () => {
                   <h3 className="text-2xl font-heading font-medium mb-1">
                     <ShinyText
                       text="Data Vault"
-                      speed={3}
+                      speed={1.9}
                       delay={0}
                       color="rgba(255, 255, 255, 0.9)"
                       shineColor="#ffffff"
-                      spread={120}
+                      spread={80}
                       direction="left"
                       yoyo={false}
                       pauseOnHover={false}
@@ -235,11 +222,11 @@ const Dashboard: React.FC = () => {
                 <span className="relative z-10">
                   <ShinyText
                     text="Open Data Vault"
-                    speed={3}
+                    speed={1.9}
                     delay={0}
                     color="rgba(255, 255, 255, 0.9)"
                     shineColor="#ffffff"
-                    spread={120}
+                    spread={80}
                     direction="left"
                     yoyo={false}
                     pauseOnHover={false}
@@ -274,11 +261,11 @@ const Dashboard: React.FC = () => {
                   <h3 className="text-2xl font-heading font-medium mb-1">
                     <ShinyText
                       text="Document Vault"
-                      speed={3}
+                      speed={1.9}
                       delay={0}
                       color="rgba(255, 255, 255, 0.9)"
                       shineColor="#ffffff"
-                      spread={120}
+                      spread={80}
                       direction="left"
                       yoyo={false}
                       pauseOnHover={false}
@@ -316,11 +303,11 @@ const Dashboard: React.FC = () => {
                 <span className="relative z-10">
                   <ShinyText
                     text="Open Document Vault"
-                    speed={3}
+                    speed={1.9}
                     delay={0}
                     color="rgba(255, 255, 255, 0.9)"
                     shineColor="#ffffff"
-                    spread={120}
+                    spread={80}
                     direction="left"
                     yoyo={false}
                     pauseOnHover={false}

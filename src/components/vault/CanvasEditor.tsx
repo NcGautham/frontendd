@@ -59,11 +59,22 @@ export const CanvasEditor: React.FC<CanvasEditorProps> = ({ canvasPayload }) => 
   return (
     <div className="flex h-full flex-col">
       <div className="mb-3 flex items-center justify-between">
-        <h3 className="font-semibold">Report Editor</h3>
+        <h3 className="font-semibold" style={{ color: 'rgba(255, 255, 255, 0.9)' }}>Report Editor</h3>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline" size="sm" disabled={!isReady}>
-              <Download className="mr-1 h-3 w-3" />
+            <Button 
+              variant="outline" 
+              size="sm" 
+              disabled={!isReady}
+              className="font-heading font-medium transition-all hover:scale-105"
+              style={{
+                background: 'rgba(255, 255, 255, 0.05)',
+                borderColor: 'rgba(255, 255, 255, 0.2)',
+                backdropFilter: 'blur(10px)',
+                color: 'rgba(255, 255, 255, 0.9)',
+              }}
+            >
+              <Download className="mr-1 h-3 w-3" style={{ stroke: 'rgba(255, 255, 255, 0.9)' }} />
               Export
             </Button>
           </DropdownMenuTrigger>
@@ -86,22 +97,62 @@ export const CanvasEditor: React.FC<CanvasEditorProps> = ({ canvasPayload }) => 
 
       {/* Canvas Toolbar */}
       <div className="mb-2 flex gap-1">
-        <Button variant="ghost" size="icon" onClick={addText} title="Add Text" className="h-8 w-8">
-          <Type className="h-4 w-4" />
+        <Button 
+          variant="ghost" 
+          size="icon" 
+          onClick={addText} 
+          title="Add Text" 
+          className="h-8 w-8 transition-all hover:scale-105"
+          style={{
+            background: 'rgba(255, 255, 255, 0.05)',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
+            color: 'rgba(255, 255, 255, 0.9)',
+          }}
+        >
+          <Type className="h-4 w-4" style={{ stroke: 'rgba(255, 255, 255, 0.9)' }} />
         </Button>
-        <Button variant="ghost" size="icon" onClick={addRect} title="Add Rectangle" className="h-8 w-8">
-          <Square className="h-4 w-4" />
+        <Button 
+          variant="ghost" 
+          size="icon" 
+          onClick={addRect} 
+          title="Add Rectangle" 
+          className="h-8 w-8 transition-all hover:scale-105"
+          style={{
+            background: 'rgba(255, 255, 255, 0.05)',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
+            color: 'rgba(255, 255, 255, 0.9)',
+          }}
+        >
+          <Square className="h-4 w-4" style={{ stroke: 'rgba(255, 255, 255, 0.9)' }} />
         </Button>
-        <Separator orientation="vertical" className="mx-1 h-6 self-center" />
-        <Button variant="ghost" size="icon" onClick={deleteSelected} title="Delete Selected" className="h-8 w-8 text-destructive hover:text-destructive">
-          <Trash2 className="h-4 w-4" />
+        <Separator orientation="vertical" className="mx-1 h-6 self-center" style={{ backgroundColor: 'rgba(255, 255, 255, 0.1)' }} />
+        <Button 
+          variant="ghost" 
+          size="icon" 
+          onClick={deleteSelected} 
+          title="Delete Selected" 
+          className="h-8 w-8 transition-all hover:scale-105"
+          style={{
+            background: 'rgba(255, 255, 255, 0.05)',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
+            color: 'rgba(255, 100, 100, 0.9)',
+          }}
+        >
+          <Trash2 className="h-4 w-4" style={{ stroke: 'rgba(255, 100, 100, 0.9)' }} />
         </Button>
       </div>
 
       {/* Canvas */}
-      <Card className="flex-1 overflow-hidden bg-muted/50 p-2">
+      <Card 
+        className="flex-1 overflow-hidden p-2"
+        style={{
+          background: 'rgba(255, 255, 255, 0.05)',
+          border: '1px solid rgba(255, 255, 255, 0.1)',
+          backdropFilter: 'blur(10px)',
+        }}
+      >
         <div className="flex h-full items-center justify-center">
-          <canvas id="report-canvas" className="rounded border shadow-sm" />
+          <canvas id="report-canvas" className="rounded border shadow-sm" style={{ borderColor: 'rgba(255, 255, 255, 0.2)' }} />
         </div>
       </Card>
 
@@ -113,11 +164,16 @@ export const CanvasEditor: React.FC<CanvasEditorProps> = ({ canvasPayload }) => 
             size="icon" 
             onClick={() => goToPage(currentPage - 1)}
             disabled={currentPage === 0}
-            className="h-7 w-7"
+            className="h-7 w-7 transition-all hover:scale-105"
+            style={{
+              background: 'rgba(255, 255, 255, 0.05)',
+              border: '1px solid rgba(255, 255, 255, 0.1)',
+              color: 'rgba(255, 255, 255, 0.9)',
+            }}
           >
-            <ChevronLeft className="h-4 w-4" />
+            <ChevronLeft className="h-4 w-4" style={{ stroke: 'rgba(255, 255, 255, 0.9)' }} />
           </Button>
-          <span className="text-sm text-muted-foreground">
+          <span className="text-sm" style={{ color: 'rgba(255, 255, 255, 0.7)' }}>
             Page {currentPage + 1} of {totalPages}
           </span>
           <Button 
@@ -125,15 +181,20 @@ export const CanvasEditor: React.FC<CanvasEditorProps> = ({ canvasPayload }) => 
             size="icon" 
             onClick={() => goToPage(currentPage + 1)}
             disabled={currentPage === totalPages - 1}
-            className="h-7 w-7"
+            className="h-7 w-7 transition-all hover:scale-105"
+            style={{
+              background: 'rgba(255, 255, 255, 0.05)',
+              border: '1px solid rgba(255, 255, 255, 0.1)',
+              color: 'rgba(255, 255, 255, 0.9)',
+            }}
           >
-            <ChevronRight className="h-4 w-4" />
+            <ChevronRight className="h-4 w-4" style={{ stroke: 'rgba(255, 255, 255, 0.9)' }} />
           </Button>
         </div>
       )}
 
       {!canvasPayload && (
-        <p className="mt-2 text-center text-xs text-muted-foreground">
+        <p className="mt-2 text-center text-xs" style={{ color: 'rgba(255, 255, 255, 0.6)' }}>
           Select files and generate a report to see preview
         </p>
       )}

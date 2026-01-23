@@ -56,11 +56,11 @@ select:focus {
 /* Smooth fade transitions for modals and dialogs */
 [data-state="open"] {
   animation: fadeIn 0.2s ease-out;
-}
+  }
 
 [data-state="closed"] {
   animation: fadeIn 0.15s ease-in reverse;
-}
+  }
 
 /* Reduce motion for users who prefer it */
 @media (prefers-reduced-motion: reduce) {

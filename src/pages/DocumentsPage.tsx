@@ -167,7 +167,7 @@ const DocumentsPage: React.FC = () => {
                     <TableCell colSpan={6} className="text-center text-sm text-muted-foreground">
                       <div className="flex items-center justify-center gap-2">
                         <Loader2 className="h-4 w-4 animate-spin" />
-                        Loading documents...
+                      Loading documents...
                       </div>
                     </TableCell>
                   </TableRow>
@@ -194,16 +194,16 @@ const DocumentsPage: React.FC = () => {
                           onClick={() => handleDownload(doc)}
                           className="transition-all hover:scale-110 hover:bg-accent"
                         >
-                          <Download className="h-4 w-4" />
-                        </Button>
+                        <Download className="h-4 w-4" />
+                      </Button>
                         <Button 
                           variant="ghost" 
                           size="sm" 
                           onClick={() => handleAskQuestion(doc)}
                           className="transition-all hover:scale-110 hover:bg-accent"
                         >
-                          <MessageSquare className="h-4 w-4" />
-                        </Button>
+                        <MessageSquare className="h-4 w-4" />
+                      </Button>
                       </div>
                     </TableCell>
                   </TableRow>
@@ -219,10 +219,10 @@ const DocumentsPage: React.FC = () => {
             </Table>
           </CardContent>
         </Card>
-        </div>
+      </div>
 
-        {/* Chat Dialog */}
-        <Dialog open={chatOpen} onOpenChange={setChatOpen}>
+      {/* Chat Dialog */}
+      <Dialog open={chatOpen} onOpenChange={setChatOpen}>
           <DialogContent className="max-w-lg animate-scale-in">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2 font-heading font-medium">
@@ -243,7 +243,7 @@ const DocumentsPage: React.FC = () => {
                 border: '1px solid rgba(255, 255, 255, 0.1)',
               }}
             >
-              {chatMessages.map((msg, i) => (
+            {chatMessages.map((msg, i) => (
                 <div key={i} className={`mb-3 animate-fade-in ${msg.role === 'user' ? 'text-right' : ''}`}>
                   <div 
                     className={`inline-block rounded-lg px-3 py-2 text-sm transition-all ${
@@ -260,18 +260,18 @@ const DocumentsPage: React.FC = () => {
                       border: '1px solid rgba(255, 255, 255, 0.1)',
                     }}
                   >
-                    {msg.content}
-                  </div>
+                  {msg.content}
                 </div>
-              ))}
+              </div>
+            ))}
               {isLoading && (
                 <div className="flex items-center gap-2 text-muted-foreground animate-pulse-slow">
                   <Loader2 className="h-4 w-4 animate-spin" />
                   Thinking...
                 </div>
               )}
-            </ScrollArea>
-            <div className="flex gap-2">
+          </ScrollArea>
+          <div className="flex gap-2">
               <Input 
                 value={chatInput} 
                 onChange={(e) => setChatInput(e.target.value)} 
@@ -291,9 +291,9 @@ const DocumentsPage: React.FC = () => {
               >
                 <Send className="h-4 w-4" />
               </Button>
-            </div>
-          </DialogContent>
-        </Dialog>
+          </div>
+        </DialogContent>
+      </Dialog>
       </main>
     </div>
   );
